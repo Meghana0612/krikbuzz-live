@@ -1,458 +1,229 @@
-# \# Krikbuzz Live 🏏
+# Krikbuzz Live 🏏
+
+### A Real-Time Cricket Match Centre with AI
+
+Krikbuzz Live is a full-stack cricket match centre designed to provide fans with a real-time cricket experience. It combines live match updates, ball-by-ball commentary, scorecards, fan engagement and AI-powered match insights.
+
+## Features
+
+- **Live Match Centre:** View live match information and scores.
+- **Real-Time Scoring:** Receive automatic ball-by-ball updates.
+- **Live Commentary:** Follow match events as they happen.
+- **Detailed Scorecard:** View batting, bowling and match statistics.
+- **Fan Predictions:** Participate in match predictions.
+- **Leaderboard:** Compare prediction performance.
+- **Live Chat:** Interact with other cricket fans.
+- **AI Match Summary:** Get AI-powered match insights.
+- **Ask Match:** Interact with match information using the available voice/text interface.
+- **Reconnection Support:** Recover match updates after connection interruptions.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Backend | Java 21, Spring Boot |
+| Database | MySQL 8.4 |
+| Real-time communication | WebSocket |
+| Messaging/cache | Redis |
+| Build tools | Maven, npm |
+| Deployment | Docker, Railway, Vercel |
+
+## Project Architecture
+
+```text
+                 Cricket Fans
+                      |
+                      v
+              React Frontend
+                 (Vite)
+                      |
+             REST API / WebSocket
+                      |
+                      v
+              Spring Boot API
+                 (Java 21)
+                 /       \
+                v         v
+             MySQL      Redis
+                         |
+                    Real-time
+                    Messaging
+```
+
+## Project Structure
+
+```text
+krikbuzz-live/
+│
+├── backend/
+│   ├── src/
+│   └── pom.xml
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+```
 
-# 
+## Prerequisites
 
-# \### A Real-Time Cricket Match Centre with AI
+- Java 21
+- Maven
+- Node.js and npm
+- Docker Desktop
+- Git
+- MySQL and Redis (provided through Docker Compose for local development)
+
+## Local Installation and Setup
 
-# 
+### 1. Clone the repository
 
-# Krikbuzz Live is a full-stack cricket match centre designed to provide fans with a real-time cricket experience. It combines live match updates, ball-by-ball commentary, scorecards, fan engagement and AI-powered match insights.
+```bash
+git clone https://github.com/YOUR_USERNAME/krikbuzz-live.git
+cd krikbuzz-live
+```
 
-# 
+### 2. Configure environment variables
 
-# \## Features
+Create a root `.env` file using `.env.example` as a reference.
 
-# 
+Example local configuration:
 
-# \- \*\*Live Match Centre:\*\* View live match information and scores.
+```env
+MYSQL_PASSWORD=YOUR_DATABASE_PASSWORD
+MYSQL_ROOT_PASSWORD=YOUR_ROOT_PASSWORD
 
-# \- \*\*Real-Time Scoring:\*\* Receive automatic ball-by-ball updates.
+DB_URL=jdbc:mysql://localhost:3308/krikbuzz
+DB_USER=krikbuzz
+DB_PASSWORD=YOUR_DATABASE_PASSWORD
 
-# \- \*\*Live Commentary:\*\* Follow match events as they happen.
+TOKEN_SECRET=YOUR_RANDOM_SECRET
+ADMIN_EMAIL=YOUR_ADMIN_EMAIL
+ADMIN_PASSWORD=YOUR_ADMIN_PASSWORD
 
-# \- \*\*Detailed Scorecard:\*\* View batting, bowling and match statistics.
+ALLOWED_ORIGINS=http://localhost:5174
+LLM_API_KEY=YOUR_AI_API_KEY
+```
 
-# \- \*\*Fan Predictions:\*\* Participate in match predictions.
+Never commit `.env` or actual passwords and API keys.
 
-# \- \*\*Leaderboard:\*\* Compare prediction performance.
+### 3. Start MySQL and Redis
 
-# \- \*\*Live Chat:\*\* Interact with other cricket fans.
+```bash
+docker compose up -d mysql redis
+```
 
-# \- \*\*AI Match Summary:\*\* Get AI-powered match insights.
+### 4. Start the backend
 
-# \- \*\*Ask Match:\*\* Interact with match information using the available voice/text interface.
+Open a terminal:
 
-# \- \*\*Reconnection Support:\*\* Recover match updates after connection interruptions.
+```bash
+cd backend
+mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8081
+```
 
-# 
+Backend local URL:
 
-# \## Technology Stack
+```text
+http://localhost:8081
+```
 
-# 
+### 5. Configure the frontend
 
-# | Layer | Technologies |
+Create `frontend/.env`:
 
-# |---|---|
+```env
+VITE_API_URL=http://localhost:8081
+```
 
-# | Frontend | React, Vite, JavaScript |
+### 6. Start the frontend
 
-# | Backend | Java 21, Spring Boot |
+Open another terminal:
 
-# | Database | MySQL 8.4 |
+```bash
+cd frontend
+npm install
+npm run dev -- --port 5174
+```
 
-# | Real-time communication | WebSocket |
+Frontend local URL:
 
-# | Messaging/cache | Redis |
+```text
+http://localhost:5174
+```
 
-# | Build tools | Maven, npm |
+## API Verification
 
-# | Deployment | Docker, Railway, Vercel |
+Health endpoint:
 
-# 
+```http
+GET /api/health
+```
 
-# \## Project Architecture
+Match listing:
 
-# 
+```http
+GET /api/matches
+```
 
-# ```text
+Example local health response:
 
-# &#x20;                Cricket Fans
+```json
+{
+  "status": "ok"
+}
+```
 
-# &#x20;                     |
+## Testing
 
-# &#x20;                     v
+Backend tests:
 
-# &#x20;             React Frontend
+```bash
+cd backend
+mvn test
+```
 
-# &#x20;                (Vite)
+Frontend tests:
 
-# &#x20;                     |
+```bash
+cd frontend
+npm test
+```
 
-# &#x20;            REST API / WebSocket
+## Deployment
 
-# &#x20;                     |
+The frontend and backend can be deployed separately.
 
-# &#x20;                     v
+- Frontend: Vercel
+- Backend: Railway
+- Database: Managed MySQL
+- Messaging/cache: Managed Redis
 
-# &#x20;             Spring Boot API
+Set production environment variables through the hosting provider. Configure the frontend API URL and backend allowed origin using the deployed URLs.
 
-# &#x20;                (Java 21)
+## Future Enhancements
 
-# &#x20;                /       \\
+- Push notifications for important match events.
+- Additional match analytics.
+- Improved prediction insights.
+- More advanced AI cricket analysis.
 
-# &#x20;               v         v
+## Project Status
 
-# &#x20;            MySQL      Redis
+The application has been tested locally with a running match, automatic score updates and the main application features.
 
-# &#x20;                        |
+## Author
 
-# &#x20;                   Real-time
+**Meghana**
 
-# &#x20;                   Messaging
+B.Tech – Computer Science and Engineering
 
-# ```
+## License
 
-# 
-
-# \## Project Structure
-
-# 
-
-# ```text
-
-# krikbuzz-live/
-
-# │
-
-# ├── backend/
-
-# │   ├── src/
-
-# │   └── pom.xml
-
-# │
-
-# ├── frontend/
-
-# │   ├── src/
-
-# │   ├── public/
-
-# │   └── package.json
-
-# │
-
-# ├── docker-compose.yml
-
-# ├── .env.example
-
-# ├── .gitignore
-
-# └── README.md
-
-# ```
-
-# 
-
-# \## Prerequisites
-
-# 
-
-# \- Java 21
-
-# \- Maven
-
-# \- Node.js and npm
-
-# \- Docker Desktop
-
-# \- Git
-
-# \- MySQL and Redis (provided through Docker Compose for local development)
-
-# 
-
-# \## Local Installation and Setup
-
-# 
-
-# \### 1. Clone the repository
-
-# 
-
-# ```bash
-
-# git clone https://github.com/YOUR\_USERNAME/krikbuzz-live.git
-
-# cd krikbuzz-live
-
-# ```
-
-# 
-
-# \### 2. Configure environment variables
-
-# 
-
-# Create a root `.env` file using `.env.example` as a reference.
-
-# 
-
-# Example local configuration:
-
-# 
-
-# ```env
-
-# MYSQL\_PASSWORD=YOUR\_DATABASE\_PASSWORD
-
-# MYSQL\_ROOT\_PASSWORD=YOUR\_ROOT\_PASSWORD
-
-# 
-
-# DB\_URL=jdbc:mysql://localhost:3308/krikbuzz
-
-# DB\_USER=krikbuzz
-
-# DB\_PASSWORD=YOUR\_DATABASE\_PASSWORD
-
-# 
-
-# TOKEN\_SECRET=YOUR\_RANDOM\_SECRET
-
-# ADMIN\_EMAIL=YOUR\_ADMIN\_EMAIL
-
-# ADMIN\_PASSWORD=YOUR\_ADMIN\_PASSWORD
-
-# 
-
-# ALLOWED\_ORIGINS=http://localhost:5174
-
-# LLM\_API\_KEY=YOUR\_AI\_API\_KEY
-
-# ```
-
-# 
-
-# Never commit `.env` or actual passwords and API keys.
-
-# 
-
-# \### 3. Start MySQL and Redis
-
-# 
-
-# ```bash
-
-# docker compose up -d mysql redis
-
-# ```
-
-# 
-
-# \### 4. Start the backend
-
-# 
-
-# Open a terminal:
-
-# 
-
-# ```bash
-
-# cd backend
-
-# mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8081
-
-# ```
-
-# 
-
-# Backend local URL:
-
-# 
-
-# ```text
-
-# http://localhost:8081
-
-# ```
-
-# 
-
-# \### 5. Configure the frontend
-
-# 
-
-# Create `frontend/.env`:
-
-# 
-
-# ```env
-
-# VITE\_API\_URL=http://localhost:8081
-
-# ```
-
-# 
-
-# \### 6. Start the frontend
-
-# 
-
-# Open another terminal:
-
-# 
-
-# ```bash
-
-# cd frontend
-
-# npm install
-
-# npm run dev -- --port 5174
-
-# ```
-
-# 
-
-# Frontend local URL:
-
-# 
-
-# ```text
-
-# http://localhost:5174
-
-# ```
-
-# 
-
-# \## API Verification
-
-# 
-
-# Health endpoint:
-
-# 
-
-# ```http
-
-# GET /api/health
-
-# ```
-
-# 
-
-# Match listing:
-
-# 
-
-# ```http
-
-# GET /api/matches
-
-# ```
-
-# 
-
-# Example local health response:
-
-# 
-
-# ```json
-
-# {
-
-# &#x20; "status": "ok"
-
-# }
-
-# ```
-
-# 
-
-# \## Testing
-
-# 
-
-# Backend tests:
-
-# 
-
-# ```bash
-
-# cd backend
-
-# mvn test
-
-# ```
-
-# 
-
-# Frontend tests:
-
-# 
-
-# ```bash
-
-# cd frontend
-
-# npm test
-
-# ```
-
-# 
-
-# \## Deployment
-
-# 
-
-# The frontend and backend can be deployed separately.
-
-# 
-
-# \- Frontend: Vercel
-
-# \- Backend: Railway
-
-# \- Database: Managed MySQL
-
-# \- Messaging/cache: Managed Redis
-
-# 
-
-# Set production environment variables through the hosting provider. Configure the frontend API URL and backend allowed origin using the deployed URLs.
-
-# 
-
-# \## Future Enhancements
-
-# 
-
-# \- Push notifications for important match events.
-
-# \- Additional match analytics.
-
-# \- Improved prediction insights.
-
-# \- More advanced AI cricket analysis.
-
-# 
-
-# \## Project Status
-
-# 
-
-# The application has been tested locally with a running match, automatic score updates and the main application features.
-
-# 
-
-# \## Author
-
-# 
-
-# \*\*Meghana\*\*
-
-# 
-
-# B.Tech – Computer Science and Engineering
-
-# 
-
-# \## License
-
-# 
-
-# This project is developed as an academic project.
-
+This project is developed as an academic project.
