@@ -2,6 +2,10 @@
 
 ### A Real-Time Cricket Match Centre with AI
 
+**Live Website:** https://krikbuzz-live-production-0574ea7e.up.railway.app/
+
+**GitHub Repository:** https://github.com/Meghana0612/krikbuzz-live
+
 Krikbuzz Live is a full-stack cricket match centre designed to provide fans with a real-time cricket experience. It combines live match updates, ball-by-ball commentary, scorecards, fan engagement and AI-powered match insights.
 
 ## Features
@@ -195,17 +199,19 @@ Frontend tests:
 cd frontend
 npm test
 ```
-
 ## Deployment
 
-The frontend and backend can be deployed separately.
+Krikbuzz Live is deployed on Railway using Docker.
 
-- Frontend: Vercel
-- Backend: Railway
-- Database: Managed MySQL
-- Messaging/cache: Managed Redis
+- **Frontend:** React + Vite, served by Spring Boot
+- **Backend:** Spring Boot (Java 21)
+- **Database:** Railway MySQL
+- **Messaging/cache:** Railway Redis
+- **Hosting:** Railway
 
-Set production environment variables through the hosting provider. Configure the frontend API URL and backend allowed origin using the deployed URLs.
+The frontend and backend are served through a single public application URL.
+
+**Live Application:** https://krikbuzz-live-production-0574ea7e.up.railway.app/
 
 ## Future Enhancements
 
