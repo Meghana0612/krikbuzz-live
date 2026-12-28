@@ -1,0 +1,29 @@
+.env
+.env.local
+target/
+node_modules/
+dist/
+.idea/
+*.iml
+# Environment secrets
+.env
+**/.env
+!.env.example
+
+# Java
+**/target/
+*.class
+
+# Node
+**/node_modules/
+**/dist/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Deployment
+.vercel/

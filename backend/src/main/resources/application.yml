@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: krikbuzz-backend
+  config:
+    import: "optional:file:../.env[.properties]"
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/krikbuzz}
+    username: ${DB_USER:krikbuzz}
+    password: ${DB_PASSWORD:${MYSQL_PASSWORD:}}
+    hikari:
+      maximum-pool-size: 20
+  sql:
+    init:
+      mode: always
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+
+server:
+  port: ${PORT:8080}
+  tomcat:
+    max-connections: 20000
+  forward-headers-strategy: framework
+
+app:
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+  token-secret: ${TOKEN_SECRET:}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  simulator:
+    enabled: ${SIMULATOR_ENABLED:true}
+    interval-ms: ${BALL_INTERVAL_MS:2500}
+  redis:
+    enabled: ${REDIS_ENABLED:false}
+  llm:
+    base-url: ${LLM_BASE_URL:https://api.groq.com/openai/v1}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:openai/gpt-oss-120b}
